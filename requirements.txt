@@ -1,0 +1,9 @@
+torch>=2.5,<3
+numpy>=1.26,<3
+pillow>=10,<13
+pandas>=2.2,<3
+scikit-learn>=1.5,<2
+matplotlib>=3.8,<4
+ipykernel>=6,<8
+flask>=3.1,<4
+opencv-python-headless>=4.10,<5

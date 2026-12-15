@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ {'home':'Trang chủ','webcam':'Webcam','upload':'Quét ảnh'}[page] }} · Nét Mặt</title>
+<link rel="stylesheet" href="/style.css">
+{% if page != 'home' %}<script src="/main.js" defer></script>{% endif %}
+</head>
+<body data-page="{{ page }}">
+<header><div class="nav">
+<a href="/" class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="2" y="2" width="38" height="38" rx="13" fill="#204e40"/><path d="M15 14v4m12-4v4m-15 6q9 12 18 0" stroke="#fff7db" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Nét Mặt</a>
+<nav>{% for key,href,name in [('home','/','Trang chủ'),('webcam','/webcam','Webcam'),('upload','/quet-anh','Quét ảnh')] %}
+<a href="{{ href }}"{% if key==page %} aria-current="page"{% endif %}>{{ name }}</a>
+{% endfor %}</nav>
+</div></header>
+{% if page == 'home' %}
+<main class="home">
+<h1>Nhận diện biểu cảm khuôn mặt</h1>
+<p class="lead">Bạn muốn dùng webcam hay chọn ảnh có sẵn?</p>
+<div class="choices">
+<a href="/webcam" class="choice cam">
+<div class="art">
+<svg viewBox="0 0 400 235" aria-hidden="true" fill="none" stroke="#193d35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="201" cy="205" rx="103" ry="8" fill="#91c7b2" stroke="none"/>
+<path d="M177 150l-7 37h-26q-13 0-13 14h138q0-14-13-14h-26l-7-37" fill="#fff9e9"/>
+<path d="M170 187h60"/>
+<g transform="rotate(-6 200 103)">
+<rect x="95" y="48" width="219" height="111" rx="49" fill="#285c4b"/>
+<rect x="86" y="40" width="219" height="110" rx="47" fill="#fffdf2"/>
+<circle cx="196" cy="95" r="64" fill="#f9c754"/><circle cx="196" cy="95" r="51" fill="#fffdf2"/>
+<circle cx="196" cy="95" r="42" fill="#244f43"/>
+<path d="M177 89q5-10 10 0m18 0q5-10 10 0m-33 14q14 18 28 0" stroke="#fff9db" stroke-width="4.5"/>
+<circle cx="111" cy="93" r="6" fill="#ea7958"/><path d="M272 87v15m9-15v15" stroke-width="3"/>
+</g>
+<path d="M71 52L55 40m28-5-5-19M326 126l15 4m-23 10 11 13"/>
+<path d="M328 33q1 18 16 19-15 2-16 18-2-16-17-18 15-2 17-19z" fill="#fffbe3" stroke-width="3"/>
+</svg></div>
+<div class="copy"><div><h2>Webcam</h2><p>Xem biểu cảm trực tiếp qua camera.</p></div><span class="arrow" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></div>
+</a>
+<a href="/quet-anh" class="choice photo">
+<div class="art">
+<svg viewBox="0 0 400 235" aria-hidden="true" fill="none" stroke="#193d35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="203" cy="206" rx="111" ry="8" fill="#e3bc6b" stroke="none"/>
+<g transform="rotate(-13 180 115)"><rect x="103" y="36" width="160" height="160" rx="8" fill="#f18360"/><rect x="114" y="48" width="137" height="116" rx="4" fill="#fffcf3"/></g>
+<g transform="rotate(9 220 114)">
+<rect x="139" y="30" width="163" height="170" rx="7" fill="#fffdf3"/>
+<clipPath id="portrait"><rect x="151" y="43" width="139" height="123" rx="3"/></clipPath>
+<g clip-path="url(#portrait)"><rect x="151" y="43" width="139" height="123" fill="#acd7e6"/>
+<path d="M160 178q4-41 58-42t61 42" fill="#2d7961"/><path d="M202 127v15q16 17 33 0v-18" fill="#ffbb87"/>
+<path d="M185 95q-15-4-11 10 2 9 11 8 6 26 34 26t34-26q12 0 12-11 0-10-12-7V70h-68z" fill="#ffcb9b"/>
+<path d="M184 101q-14-13-7-27-6-16 11-18 8-19 27-9 17-10 28 4 25-2 20 20 11 18-10 27l-5-22q-11 8-22-2-10 16-31 9l-8 18z" fill="#23483c"/>
+<path d="M199 99q4-8 9 0m20 0q4-8 9 0m-30 13q11 16 23 0z" fill="#fff9de" stroke-width="3.5"/>
+<path d="M194 107h6m36 0h6" stroke="#e7805d" stroke-width="5"/></g>
+<rect x="151" y="43" width="139" height="123" rx="3"/><path d="M204 183h33" stroke-width="3"/></g>
+<path d="M70 88q1 18 16 19-15 2-16 18-2-16-17-18 15-2 17-19z" fill="#fffdf3" stroke-width="3"/>
+<path d="M325 59l13-12m-9 26 18-2M93 157l-12 10"/>
+</svg></div>
+<div class="copy"><div><h2>Quét ảnh</h2><p>Chọn ảnh từ máy để xem từng khuôn mặt.</p></div><span class="arrow" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></div>
+</a>
+</div>
+</main>
+{% else %}
+<main class="tool">
+<h1>{{ 'Webcam' if page=='webcam' else 'Quét ảnh' }}</h1>
+<div class="work">
+<section class="source">
+<div class="stage" id="stage">
+{% if page=='webcam' %}
+<video muted playsinline id="video" hidden></video>
+<p id="prompt">Bấm “Bật webcam” và cho phép truy cập camera.</p>
+{% else %}
+<label id="drop" for="file"><span class="plus">+</span><strong>Chọn ảnh hoặc kéo ảnh vào đây</strong><small>JPG, PNG · Tối đa 5 MB</small></label>
+<input type="file" id="file" accept="image/jpeg,image/png" class="sr">
+<img id="preview" hidden alt="Ảnh đã chọn">
+{% endif %}
+<canvas hidden id="overlay" aria-label="Vị trí khuôn mặt"></canvas>
+</div>
+{% if page=='upload' %}
+<label class="option"><input type="checkbox" id="aligned">Ảnh đã cắt sẵn một khuôn mặt (RAF-DB)</label>
+<div class="actions"><button id="scan" disabled>Quét ảnh</button><button class="secondary" id="change">Chọn ảnh khác</button></div>
+{% else %}
+<div class="actions"><button id="toggle">Bật webcam</button></div>
+{% endif %}
+<p id="status" role="status"></p><button id="retry" hidden class="secondary">Kiểm tra lại mô hình</button>
+</section>
+<section class="panel"><h2>Kết quả</h2><div id="results"></div></section>
+</div>
+</main>
+{% endif %}
+<footer><span>Ảnh được xử lý trên máy của bạn.</span><span>Kết quả mô tả biểu cảm nhìn thấy trên khuôn mặt.</span></footer>
+</body></html>
